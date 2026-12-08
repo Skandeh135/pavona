@@ -35,7 +35,6 @@ The following **testpoints** are not mapped to any **tests**:
 - [multi_controller_arbitration_lost](02_testpoint_report.md#multi_controller_arbitration_lost)
 - [multi_controller_arbitration_lost_interference](02_testpoint_report.md#multi_controller_arbitration_lost_interference)
 - [multi_controller_clock_synchronization](02_testpoint_report.md#multi_controller_clock_synchronization)
-- [target_loopback](02_testpoint_report.md#target_loopback)
 - [target_mode_arbitration_lost](02_testpoint_report.md#target_mode_arbitration_lost)
 - [target_mode_arbitration_lost_interference](02_testpoint_report.md#target_mode_arbitration_lost_interference)
 - [target_mode_bus_timeout](02_testpoint_report.md#target_mode_bus_timeout)

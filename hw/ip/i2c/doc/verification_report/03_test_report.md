@@ -1,5 +1,22 @@
 # i2c Test Report
 
+## 
+<table class="verification_report_table">
+  <thead>
+    <tr>
+      <th>Testpoints</th>
+      <th>Features</th>
+    </tr>
+  </thead>
+  <tbody>
+
+<tr>
+  <td><a href="02_testpoint_report.md#target_loopback">target_loopback</a></td>
+  <td><a href="01_feature_report.md#i2cmodehost">I2C.MODE.HOST</a><br><a href="01_feature_report.md#i2cmodetarget">I2C.MODE.TARGET</a></td>
+</tr>
+  </tbody>
+</table>
+
 ## chip_sw_i2c_device_tx_rx (dragonfly)
 <table class="verification_report_table">
   <thead>

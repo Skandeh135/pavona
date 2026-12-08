@@ -1197,8 +1197,7 @@ Stimulus
 - TODO
 
 Checking
-
-- TODO
+-
 
 
 <table class="verification_report_table">
@@ -1557,7 +1556,7 @@ Test loopback mode, which is enabled by i2c.CTRL.LLPBK.
   <tbody>
 
 <tr>
-  <td>No tests</td>
+  <td><a href="03_test_report.md#"></a></td>
   <td><a href="01_feature_report.md#i2cmodehost">I2C.MODE.HOST</a><br><a href="01_feature_report.md#i2cmodetarget">I2C.MODE.TARGET</a></td>
 </tr>
   </tbody>

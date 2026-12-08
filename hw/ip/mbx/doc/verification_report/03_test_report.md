@@ -1,5 +1,22 @@
 # mbx Test Report
 
+## 
+<table class="verification_report_table">
+  <thead>
+    <tr>
+      <th>Testpoints</th>
+      <th>Features</th>
+    </tr>
+  </thead>
+  <tbody>
+
+<tr>
+  <td><a href="02_testpoint_report.md#mbx_range_lock">mbx_range_lock</a></td>
+  <td><a href="01_feature_report.md#mbxaddress_range">MBX.ADDRESS_RANGE</a></td>
+</tr>
+  </tbody>
+</table>
+
 ## chip_sw_mbx_smoke (dragonfly)
 <table class="verification_report_table">
   <thead>
