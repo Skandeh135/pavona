@@ -34,7 +34,6 @@
             '''
       stage: V1
       tests: ["i2c_host_smoke"]
-      features: ["I2C.MODE.HOST", "I2C.PROTOCOL.REPEATEDSTART", "I2C.PROTOCOL.NACK", "I2C.OPERATION.READ", "I2C.OPERATION.WRITE"]
     }
     {
       name: host_error_intr
@@ -59,7 +58,6 @@
             '''
       stage: V2
       tests: ["i2c_host_error_intr"]
-      features: ["I2C.MODE.HOST"]
     }
     {
       name: host_stress_all
@@ -78,7 +76,6 @@
             '''
       stage: V2
       tests: ["i2c_host_stress_all"]
-      features: ["I2C.MODE.HOST"]
     }
     {
       name: host_stress_all_with_rand_reset
@@ -97,7 +94,6 @@
             '''
       stage: V3
       tests: ["i2c_host_stress_all_with_rand_reset"]
-      features: []
     }
     {
       name: host_maxperf
@@ -117,7 +113,6 @@
             '''
       stage: V2
       tests: ["i2c_host_perf"]
-      features: ["I2C.MODE.HOST"]
     }
     {
       name: host_override
@@ -133,7 +128,6 @@
             '''
       stage: V2
       tests: ["i2c_host_override"]
-      features: ["I2C.MODE.HOST", "I2C.OVERRIDE"]
     }
     {
       name: host_fifo_watermark
@@ -152,7 +146,6 @@
             '''
       stage: V2
       tests: ["i2c_host_fifo_watermark"]
-      features: ["I2C.MODE.HOST"]
     }
     {
       name: host_fifo_overflow
@@ -169,7 +162,6 @@
             '''
       stage: V2
       tests: ["i2c_host_fifo_overflow"]
-      features: ["I2C.MODE.HOST"]
     }
     {
       name: host_fifo_reset
@@ -186,7 +178,6 @@
             '''
       stage: V2
       tests: ["i2c_host_fifo_reset_fmt", "i2c_host_fifo_reset_rx", "i2c_host_fifo_fmt_empty"]
-      features: ["I2C.MODE.HOST"]
     }
     {
       name: host_fifo_full
@@ -203,7 +194,6 @@
             '''
       stage: V2
       tests: ["i2c_host_fifo_full"]
-      features: ["I2C.MODE.HOST"]
     }
     {
       name: host_timeout
@@ -223,7 +213,6 @@
             '''
       stage: V2
       tests: ["i2c_host_stretch_timeout"]
-      features: ["I2C.MODE.HOST"]
     }
     {
       name: host_rx_oversample
@@ -238,8 +227,7 @@
               - Read rx data oversampled value and ensure it is same as driven value
             '''
       stage: V2
-      tests: [/* TODO(#21887) "i2c_host_rx_oversample" */]
-      features: ["I2C.MODE.HOST"]
+      tests: [/* TODO(lowrisc/opentitan#21887) "i2c_host_rx_oversample" */]
     }
     {
       name: i2c_host_mode_toggle
@@ -250,6 +238,7 @@
               - Host sends an address and data but receives NACK response
                 since agent is reset before transaction is complete and
                 host mode is disabled
+
             Checking:
               - Check if DUT goes to Idle state after Host mode is disabled
               - Check that transactions process normally after recovery by running a smoketest vseq.
@@ -257,7 +246,6 @@
             '''
       stage: V2
       tests: ["i2c_host_mode_toggle"]
-      features: ["I2C.MODE.HOST", "I2C.PROTOCOL.NACK"]
     }
 
     //-----------------------------------------------
@@ -284,7 +272,6 @@
             '''
       stage: V1
       tests: ["i2c_target_smoke"]
-      features: ["I2C.MODE.TARGET", "I2C.OPERATION.READ", "I2C.OPERATION.WRITE", "I2C.PROTOCOL.REPEATEDSTART", "I2C.PROTOCOL.NACK"]
     }
     {
       name: target_error_intr
@@ -301,7 +288,6 @@
             '''
       stage: V3
       tests: ["i2c_target_unexp_stop"]
-      features: ["I2C.MODE.TARGET"]
     }
     {
       name: target_glitch
@@ -313,13 +299,13 @@
               - Program timing parameters
               - Assert start_det and stop_det variables in i2c_fsm.sv
                 to trigger transition to AcquireStart and Idle states
+
             Checking:
               - Ensure DUT captures ACQ FIFO data as expected
               - After every glitch, issue a simple transaction to check if DUT is behaving as expected
             '''
       stage: V2
       tests: ["i2c_target_glitch"]
-      features: ["I2C.MODE.TARGET"]
     }
     {
       name: target_stress_all
@@ -337,7 +323,6 @@
             '''
       stage: V2
       tests: ["i2c_target_stress_all"]
-      features: ["I2C.MODE.TARGET"]
     }
     {
       name: target_stress_all_with_rand_reset
@@ -356,7 +341,6 @@
             '''
       stage: V3
       tests: ["i2c_target_stress_all_with_rand_reset"]
-      features: ["I2C.MODE.TARGET"]
     }
     {
       name: target_maxperf
@@ -375,7 +359,6 @@
             '''
       stage: V2
       tests: ["i2c_target_perf"]
-      features: ["I2C.MODE.TARGET", "I2C.OPERATION.READ", "I2C.OPERATION.WRITE"]
     }
     {
       name: target_fifo_empty
@@ -392,7 +375,6 @@
             '''
       stage: V2
       tests: ["i2c_target_stress_rd", "i2c_target_intr_smoke"]
-      features: ["I2C.MODE.TARGET"]
     }
     {
       name: target_fifo_reset
@@ -409,7 +391,6 @@
             '''
       stage: V2
       tests: ["i2c_target_fifo_reset_acq", "i2c_target_fifo_reset_tx"]
-      features: ["I2C.MODE.TARGET"]
     }
     {
       name: target_fifo_full
@@ -427,7 +408,6 @@
             '''
       stage: V2
       tests: ["i2c_target_stress_wr", "i2c_target_stress_rd", "i2c_target_intr_stress_wr"]
-      features: ["I2C.MODE.TARGET"]
     }
     {
       name: target_timeout
@@ -445,7 +425,6 @@
             '''
       stage: V2
       tests: ["i2c_target_timeout"]
-      features: ["I2C.MODE.TARGET"]
     }
     {
       name: target_clock_stretch
@@ -462,7 +441,6 @@
             '''
       stage: V2
       tests: ["i2c_target_stretch"]
-      features: ["I2C.MODE.TARGET", "I2C.PROTOCOL.CLOCKSTRETCHING"]
     }
     {
       name: target_loopback
@@ -470,7 +448,7 @@
             Test loopback mode, which is enabled by i2c.CTRL.LLPBK.
             '''
       stage: V3
-      tests: [""]
+      tests: []
       features: ["I2C.MODE.HOST", "I2C.MODE.TARGET"]
     }
     {
@@ -485,7 +463,6 @@
             '''
       stage: V2
       tests: ["i2c_target_bad_addr"]
-      features: ["I2C.MODE.TARGET"]
     }
     {
       name: target_mode_glitch
@@ -504,7 +481,6 @@
             '''
       stage: V2
       tests: ["i2c_target_hrst"]
-      features: ["I2C.MODE.TARGET"]
     }
     {
       name: target_fifo_watermark
@@ -528,7 +504,6 @@
             '''
       stage: V2
       tests: ["i2c_target_fifo_watermarks_acq", "i2c_target_fifo_watermarks_tx"]
-      features: ["I2C.MODE.TARGET"]
     }
     {
       name: host_mode_config_perf
@@ -550,7 +525,6 @@
             '''
       stage: V2
       tests: ["i2c_host_perf", "i2c_host_perf_precise"]
-      features: ["I2C.MODE.HOST"]
     }
     {
       name: host_mode_clock_stretching
@@ -577,7 +551,6 @@
             '''
       stage: V2
       tests: ["i2c_host_stretch_timeout"]
-      features: ["I2C.MODE.HOST", "I2C.PROTOCOL.CLOCKSTRETCHING"]
     }
     {
       name: target_mode_tx_stretch_ctrl
@@ -599,7 +572,6 @@
             '''
       stage: V2
       tests: ["i2c_target_tx_stretch_ctrl"]
-      features: ["I2C.MODE.TARGET", "I2C.PROTOCOL.CLOCKSTRETCHING"]
     }
     {
       name: target_mode_nack_generation
@@ -639,7 +611,6 @@
             '''
       stage: V2
       tests: ["i2c_target_nack_acqfull", "i2c_target_nack_acqfull_addr", "i2c_target_nack_txstretch"]
-      features: ["I2C.MODE.TARGET", "I2C.PROTOCOL.NACK"]
     }
     {
       name: host_mode_halt_on_nak
@@ -680,7 +651,6 @@
             '''
       stage: V2
       tests: ["i2c_host_may_nack"]
-      features: ["I2C.MODE.HOST", "I2C.PROTOCOL.NACK"]
     }
     {
       name: target_mode_n_byte_ack_control
@@ -714,7 +684,6 @@
             '''
       stage: V2
       tests: []
-      features: ["I2C.MODE.TARGET", "I2C.MODE.ACKCONTROL"]
     }
     {
       name: target_mode_bus_timeout
@@ -734,7 +703,6 @@
             '''
       stage: V2
       tests: []
-      features: ["I2C.MODE.TARGET"]
     }
     {
       name: controller_mode_bus_timeout
@@ -757,7 +725,6 @@
             '''
       stage: V2
       tests: []
-      features: ["I2C.MODE.HOST"]
     }
     {
       name: controller_mode_bus_idle_delay
@@ -779,7 +746,6 @@
             '''
       stage: V2
       tests: []
-      features: ["I2C.MODE.HOST"]
     }
     {
       name: loopback_test
@@ -801,7 +767,6 @@
             '''
       stage: V2
       tests: []
-      features: ["I2C.MODE.HOST", "I2C.MODE.TARGET"]
     }
     {
       name: multi_controller_clock_synchronization
@@ -832,7 +797,6 @@
             '''
       stage: V2
       tests: []
-      features: ["I2C.MODE.HOST"]
     }
     {
       name: multi_controller_arbitration_lost_interference
@@ -871,7 +835,6 @@
             '''
       stage: V2
       tests: []
-      features: ["I2C.MODE.HOST"]
     }
     {
       name: multi_controller_arbitration_lost
@@ -894,11 +857,10 @@
             - TODO
 
             Checking
-            -
+            - TODO
             '''
       stage: V2
       tests: []
-      features: ["I2C.MODE.HOST"]
     }
     {
       name: target_mode_arbitration_lost_interference
@@ -939,7 +901,6 @@
             '''
       stage: V2
       tests: []
-      features: ["I2C.MODE.TARGET"]
     }
     {
       name: target_mode_arbitration_lost
@@ -980,7 +941,6 @@
             '''
       stage: V2
       tests: []
-      features: ["I2C.MODE.TARGET"]
     }
     {
       name: target_mode_smbus_maxlen
@@ -993,7 +953,6 @@
             '''
       stage: V2
       tests: ["i2c_target_smbus_maxlen"]
-      features: ["I2C.MODE.TARGET"]
     }
   ]
   covergroups: [
